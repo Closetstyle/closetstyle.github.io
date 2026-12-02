@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Your Name Styling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="index.html">Your Name Styling</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav"><a href="about.html" aria-current="page">About</a><a href="services.html">Services</a><a href="how-it-works.html">How it works</a><a href="results.html">Results</a><a href="client-shops.html">Client shops</a><a class="btn btn-small" href="intro-call.html">Free intro call</a></nav>
+</header>
+<main>
+<section class="page-hero"><h1>About</h1></section><div class="page-narrow"><div class="prose"><p>Hi, I'm [Your Name]. Write two or three sentences here about how you got into styling, who you work with, and what working with you feels like.</p><p>Add a short line on your approach, for example: clothes should fit your real life, your budget and your body.</p><a class="btn" href="intro-call.html">Book a free intro call</a></div></div>
+</main>
+<footer class="site-footer">
+  <div><p class="footer-name">Your Name Styling</p><p>Say hello anytime.</p></div>
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="mailto:hello@yourdomain.com">Email</a></li>
+    <li><a href="https://www.tiktok.com/@yourhandle" target="_blank" rel="noopener">TikTok</a></li>
+  </ul>
+  <p class="copyright">&copy; <span id="year"></span> Your Name Styling</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

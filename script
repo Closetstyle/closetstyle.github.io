@@ -1,12 +1,40 @@
-const navbar = document.getElementById('navbar')
-
-function openSidebar(){
-  navbar.classList.add('show')
-}
-
-function closeSidebar(){
-  navbar.classList.remove('show')
-}
-document.querySelectorAll('#navbar a').forEach(link => {
-  link.addEventListener('click', closeSidebar);
+// Mobile nav
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.getElementById('nav');
+toggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
 });
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Intake form (only on intake-form.html)
+const form = document.getElementById('intake-form');
+if (form) {
+  // Preselect service from ?service=Shopper
+  const preset = new URLSearchParams(location.search).get('service');
+  if (preset) form.elements.service.value = preset;
+
+  const errorBox = document.getElementById('form-error');
+  const successBox = document.getElementById('form-success');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    successBox.hidden = true;
+    let valid = true;
+    [form.elements.name, form.elements.email, form.elements.service].forEach((f) => {
+      const ok = f.value.trim() !== '' && f.checkValidity();
+      f.classList.toggle('invalid', !ok);
+      if (!ok) valid = false;
+    });
+    if (!valid) {
+      errorBox.textContent = 'Please add your name, a valid email and the service you want.';
+      errorBox.hidden = false;
+      return;
+    }
+    errorBox.hidden = true;
+    // TODO: send new FormData(form) to your form service here
+    successBox.hidden = false;
+    form.reset();
+  });
+}
